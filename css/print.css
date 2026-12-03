@@ -1,0 +1,15 @@
+/* Print styles only. */
+@page { size: A4; margin: 16mm; }
+body { color: #000; font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.4; }
+.site-header, .skip-link, #game-view, #storage-notice, dialog, .back-to-game { display: none !important; }
+/* Print instructions even when the game view is open. */
+#help-view, #help-view[hidden] { display: block !important; max-width: none; margin: 0; padding: 0; }
+.help-page h1 { font-size: 21pt; margin-bottom: 10pt; }
+.help-page h1::before { content: "Iskra — "; }
+.help-page h2 { font-size: 16pt; margin: 12pt 0; }
+.instructions h3, .instructions > li::before { font-size: 12pt; }
+.instructions p, .help-page > p, .icon-legend li { font-size: 10pt; color: #000; }
+.instructions > li { break-inside: avoid; padding-left: 27pt; margin-bottom: 12pt; }
+.help-page hr { margin: 12pt 0; }
+.icon-legend .icon { width: 18pt; height: 18pt; }
+a { text-decoration: none; }
