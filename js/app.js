@@ -457,20 +457,28 @@ function openDialog(title, text, icon, actions) {
 
 // Switch between game and instructions.
 function renderPage() {
-    const help = location.hash === "#navod";
+    const page = location.hash.slice(1) || "home";
 
-    if (help) stopRecording();
+    const home = document.querySelector("#home");
+    const game = document.querySelector("#game");
+    const instructions = document.querySelector("#instructions");
+    const recordButton = document.querySelector("#record-button");
+    const helpLink = document.querySelector("#help-link");
 
-    document.querySelector("#game-view").hidden = help;
-    document.querySelector("#help-view").hidden = !help;
-    document.querySelector("#record-button").hidden = help;
+    home.hidden = page !== "home";
+    game.hidden = page !== "game";
+    instructions.hidden = page !== "instructions";
 
-    const link = document.querySelector("#help-link");
+    const isHelp = page === "instructions";
 
-    link.textContent = help ? "Späť do hry" : "Návod";
-    link.href = help ? "#hra" : "#navod";
+    if (isHelp) stopRecording();
 
-    if (!help && currentPuzzle) drawBoard();
+    helpLink.textContent = isHelp ? "Späť do hry" : "Návod";
+    helpLink.href = isHelp ? "#game" : "#instructions";
+
+    if (page === "game" && currentPuzzle) {
+        drawBoard();
+    }
 }
 
 // Load game data and initialize the application.
@@ -514,6 +522,15 @@ async function startGame() {
 }
 
 // Event listeners.
+// Open the selected category from the home page.
+document.querySelector(".category-cards").addEventListener("click", event => {
+    const card = event.target.closest(".category-card");
+
+    if (!card || !catalogue) return;
+
+    selectCategory(card.dataset.category);
+});
+
 checkButton.addEventListener("click", checkSolution);
 
 document.querySelector("#skip-button").addEventListener(

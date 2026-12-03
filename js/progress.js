@@ -303,4 +303,12 @@ function updateProgressBars() {
 
     document.querySelector("#overall-progress-text").textContent =
         `${allCompleted} / ${allTasks}`;
+
+    document.querySelector("#game-overall-progress").style.width =
+        `${allTasks ? allCompleted / allTasks * 100 : 0}%`;
+
+    document.querySelector("#game-overall-progress-text").textContent =
+        `${allCompleted} / ${allTasks}`;
 }
+
+
