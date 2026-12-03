@@ -524,6 +524,56 @@ dialog p { margin: 0 0 24px; }
 #category-progress-list { margin-top: 20px; }
 .category-progress-item { margin-top: 14px; }
 
+/* Task navigation */
+.task-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 650px;
+    margin: 18px auto;
+}
+
+.task-nav-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: white;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.task-nav-button:hover {
+    border-color: var(--ink);
+}
+
+.task-nav-button.status-solved {
+    background: #dceee0;
+    border-color: #b6d6bd;
+    color: #237b3b;
+}
+
+.task-nav-button.status-skipped {
+    background: #F7D1CD;
+    border-color: #e8aaa2;
+    color: #bc3434;
+}
+
+.task-nav-button[aria-current="step"] {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    font-weight: 800;
+}
+
+.skip-button {
+    display: block;
+    margin: 8px auto 0;
+    font-size: 14px;
+}
+
 /* Phone layout */
 @media (max-width: 600px) {
     .site-header {
@@ -632,6 +682,16 @@ dialog p { margin: 0 0 24px; }
     .back-to-game {
         width: 100%;
         min-width: 0;
+    }
+
+    .task-navigation {
+        gap: 7px;
+        margin: 14px auto;
+    }
+
+    .task-nav-button {
+        width: 34px;
+        height: 34px;
     }
 }
 
