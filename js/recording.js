@@ -1,0 +1,3 @@
+function setupRecording() {}
+
+function stopRecording() {}
