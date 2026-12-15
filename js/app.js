@@ -473,6 +473,7 @@ function renderPage() {
 
     helpLink.textContent = isHelp ? "Späť do hry" : "Návod";
     helpLink.href = isHelp ? "#game" : "#instructions";
+    helpLink.hidden = page === "home";
 
     if (page === "game" && currentPuzzle) {
         drawBoard();

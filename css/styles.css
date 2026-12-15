@@ -973,8 +973,40 @@ dialog p { margin: 0 0 24px; }
     font-size: 13px;
 }
 
+/* Keep the decorative match away from text on smaller screens. */
+@media (max-width: 1000px) {
+    .home-content::before,
+    .home-content::after { display: none; }
+}
+
 /* Phone layout */
 @media (max-width: 600px) {
+    .home-page {
+        width: calc(100% - 32px);
+        padding: 32px 0 40px;
+    }
+
+    .home-content { padding: 32px 24px; }
+
+    .site-footer { padding: 28px 20px 20px; }
+
+    .footer-content,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .footer-description,
+    .footer-bottom p { margin: 0; }
+
+    .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
     .site-header {
         min-height: 78px;
         padding: 18px 20px;
