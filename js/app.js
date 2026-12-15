@@ -114,17 +114,6 @@ function selectCategory(id) {
 // Load the selected task.
 function loadCurrentTask() {
     const saved = currentProgress();
-
-    if (isCategoryComplete(saved)) {
-        currentTask = null;
-        currentPuzzle = null;
-        currentMatches = [];
-        showingSolution = false;
-        showCompletion();
-        updateProgressBars();
-        return;
-    }
-
     const index = Math.min(saved.index, saved.order.length - 1);
 
     saved.index = index;
@@ -141,11 +130,14 @@ function loadCurrentTask() {
     showingSolution = false;
     selectedMatch = -1;
     pointerAction = null;
-
     feedback.textContent = "";
 
     renderTask(index);
     saveProgress();
+
+    if (isCategoryComplete(saved) && location.hash === "#game") {
+        showCompletion();
+    }
 }
 
 // Render current task information.
@@ -455,7 +447,7 @@ function openDialog(title, text, icon, actions) {
     if (!gameDialog.open) gameDialog.showModal();
 }
 
-// Switch between game and instructions.
+// Switch between home, game and instructions.
 function renderPage() {
     const page = location.hash.slice(1) || "home";
 
@@ -471,13 +463,23 @@ function renderPage() {
 
     const isHelp = page === "instructions";
 
-    if (isHelp) stopRecording();
+    recordButton.hidden = page !== "game";
+
+    // Stop recording and save when leaving the game.
+    if (page !== "game") {
+        stopRecording();
+        saveProgress();
+    }
 
     helpLink.textContent = isHelp ? "Späť do hry" : "Návod";
     helpLink.href = isHelp ? "#game" : "#instructions";
 
     if (page === "game" && currentPuzzle) {
         drawBoard();
+
+        if (isCategoryComplete() && !gameDialog.open) {
+            showCompletion();
+        }
     }
 }
 
