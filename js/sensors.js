@@ -50,7 +50,8 @@ async function enableSensors() {
 
 // Ignore sensors while the game is hidden or interaction is blocked.
 function sensorGameVisible() {
-    return currentTask && !document.hidden && !document.querySelector("#game-view").hidden
+    return currentTask && !document.hidden
+        && !document.querySelector("#game").hidden
         && !gameDialog.open && !pointerAction;
 }
 
