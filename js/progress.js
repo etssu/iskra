@@ -208,7 +208,6 @@ function validSavedMatches(matches, puzzle) {
 
 function restoreTaskProgress(saved) {
     const state = taskProgress();
-
     let matches;
 
     const legacyNumbers = currentTask.type === "numbers"
@@ -227,20 +226,20 @@ function restoreTaskProgress(saved) {
             : copyMatches(state.matches);
 
         if (legacyNumbers || savedPuzzle.compact !== currentPuzzle.compact) {
-            matches = moveMatchesToLayout(matches, savedPuzzle, currentPuzzle);
-        }
-
-        // Never trust a saved solved status without checking the answer.
-        if (state.status === "solved"
-            && !isSolved(matches, currentPuzzle, currentTask.moves)) {
-            state.status = "todo";
+            matches = moveMatchesToLayout(
+                matches,
+                savedPuzzle,
+                currentPuzzle
+            );
         }
     } else {
         matches = copyMatches(currentPuzzle.start);
+    }
 
-        if (state.status === "solved") {
-            state.status = "todo";
-        }
+    // Keep completion; repair missing or outdated match positions.
+    if (state.status === "solved"
+        && !isSolved(matches, currentPuzzle, currentTask.moves)) {
+        matches = copyMatches(currentPuzzle.solutions[0]);
     }
 
     return matches;
