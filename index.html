@@ -92,7 +92,6 @@
             <nav id="categories" class="categories" aria-label="Kategórie úloh"></nav>
 
             <div id="game-content" hidden>
-                
                 <div class="progress-section" id="overall-game-progress-section">
                     <div class="progress-info">
                         <span>Celkový pokrok</span>
@@ -145,6 +144,7 @@
                     <button id="check-button" class="primary-button" type="button">Skontrolovať</button>
                     <button id="skip-button" class="text-button skip-button" type="button">Preskočiť</button>
                     <p id="feedback" class="feedback" role="status"></p>
+
                     <div class="secondary-actions" role="group" aria-label="Pomoc pri riešení">
                         <button id="hint-button" class="icon-button" type="button" aria-label="Nápoveda" title="Nápoveda">
                             <svg class="icon" aria-hidden="true">
@@ -182,9 +182,7 @@
 
             <p>Iskra je logická hra so zápalkami. Presúvaj a otáčaj zápalky podľa zadania a nájdi správne riešenie.</p>
 
-            <p>Čaká ťa <span id="total-tasks">15</span> úloh v troch kategóriách:
-                číselné rovnice a nerovnice, rímske čísla a logické hlavolamy.
-                V tejto sade číselných úloh opravuješ rovnice.</p>
+            <p>Čaká ťa <span id="total-tasks">15</span> úloh v troch kategóriách: číselné rovnice, rímske čísla a logické hlavolamy. Každá kategória obsahuje dve ľahké, dve stredne náročné a jednu ťažkú úlohu.</p>
 
             <hr>
 
@@ -193,18 +191,25 @@
             <ol class="instructions">
                 <li>
                     <h3>Presuň a otoč</h3>
-                    <p>Myšou alebo prstom presuň zápalku. Vyber ju a potiahni kruhový úchyt, aby si ju otočil. Zápalky sa môžu aj prekrývať. Pri pustení sa blízko správnej pozície jemne prichytia.</p>
-                    <p>Na klávesnici vyber zápalku klávesom Enter, ďalšiu opäť Enter. Šípky ju posúvajú, R ju otočí o 15° a Shift + R opačným smerom. Escape zruší výber.</p>
+
+                    <p>Myšou alebo prstom presuň zápalku. Vyber ju a potiahni kruhový úchyt, aby si ju otočil. Zápalky sa môžu prekrývať. Pri pustení sa v blízkosti pripravenej pozície jemne prichytia a uhol sa zaokrúhli na násobok 15°.</p>
+
+                    <p>Na klávesnici vyber zápalku klávesom Enter, ďalšiu opäť Enter. Šípky ju posúvajú; so stlačeným Shift sa posúva jemnejšie. R ju otočí o 15° a Shift + R opačným smerom. Escape zruší výber. Pri ovládaní klávesnicou musí byť aktívne herné pole.</p>
                 </li>
 
                 <li>
                     <h3>Over riešenie</h3>
+
                     <p>Dodrž počet presunutých zápaliek v zadaní a stlač <strong>Skontrolovať</strong>. Počíta sa počet zápaliek na inom mieste oproti začiatku, nie počet potiahnutí myšou. Dĺžku zápaliek nemeníš. Znamienko rovnosti zostáva na mieste.</p>
+
                     <p>Pri čísliciach používaj tvar digitálneho displeja. Rímske I znamená 1, V je 5 a X je 10; IV je 4 a IX je 9. V logických úlohách počítaj celé štvorce a trojuholníky všetkých veľkostí, aj tie vytvorené krížením zápaliek.</p>
+
+                    <p>Hra porovná tvoje rozloženie s pripravenými riešeniami. Niektoré úlohy majú viac prijímaných riešení. Po správnej odpovedi sa úloha označí za vyriešenú a jej úpravy sa zablokujú. Potom môžeš pokračovať na ďalšiu úlohu.</p>
                 </li>
 
                 <li>
                     <h3>Pomoc pri hre</h3>
+
                     <ul class="icon-legend">
                         <li>
                             <svg class="icon" aria-hidden="true">
@@ -222,35 +227,51 @@
                             <svg class="icon" aria-hidden="true">
                                 <use href="img/icons.svg#eye"></use>
                             </svg>
-                            <span>
-                                <strong>Zobraziť riešenie</strong> ukáže jeden správny výsledok. Tlačidlom Späť k hre sa vrátiš k vlastnému rozloženiu.
-                            </span>
+                            <span><strong>Zobraziť riešenie</strong> ukáže jeden správny výsledok. Tlačidlom Späť k hre sa vrátiš k vlastnému rozloženiu.</span>
                         </li>
                     </ul>
-                    <p>Samotné zobrazenie riešenia úlohu neoznačí za vyriešenú.</p>
+
+                    <p>Samotné zobrazenie riešenia úlohu neoznačí za vyriešenú. Počas jeho zobrazenia nemôžeš zápalky presúvať ani overovať odpoveď.</p>
                 </li>
 
                 <li>
                     <h3>Hranie na mobile</h3>
-                    <p>Pod herným poľom zapni ovládanie pohybom a prípadne povoľ senzory. Najprv drž telefón v pohodlnej polohe. Výraznejším naklonením zobrazíš riešenie; návratom do pôvodnej polohy ho skryješ. Krátkym zatrasením obnovíš úlohu.</p>
-                    <p>Ak zariadenie senzory nepodporuje alebo ich nepovolíš, použi tlačidlá s okom a šípkou.</p>
+
+                    <p>Pod herným poľom zapni ovládanie pohybom a prípadne povoľ senzory. Najprv drž telefón v pohodlnej polohe. Výraznejším naklonením zobrazíš riešenie; návratom do pôvodnej polohy ho skryješ. Krátkym zatrasením obnovíš nevyriešenú úlohu.</p>
+
+                    <p>Tlačidlom Nastaviť aktuálnu polohu môžeš nastaviť novú východiskovú polohu telefónu. Pohybové ovládanie vyžaduje HTTPS a podporované zariadenie aj prehliadač. Ak senzory nie sú dostupné, použi tlačidlá pod herným poľom.</p>
                 </li>
 
                 <li>
                     <h3>Záznam postupu</h3>
-                    <p>Kamerou v hlavičke hry spustíš záznam herného poľa. Červeným tlačidlom ho zastavíš. Video si môžeš pozrieť a stiahnuť. Nenahráva sa webkamera ani zvuk. Pri zmene kategórie alebo odchode do návodu sa záznam zastaví.</p>
-                    <p>Video si stiahni pred zatvorením stránky; uložený herný postup video neobsahuje.</p>
-                </li>
-                <li>
-                    <h3>Kategórie a uložený postup</h3>
-                    <p>Vyber si kategóriu v hornom menu. Úlohy dostaneš v náhodnom poradí a neopakujú sa, kým kategóriu nedokončíš. Úloha X / 5 označuje poradie v aktuálnom hraní. Ľahká, Stredná a Ťažká označujú náročnosť.</p>
-                    <p>Každá kategória si samostatne pamätá poradie, vyriešené úlohy aj rozloženie rozpracovanej úlohy. Po obnovení stránky pokračuješ na rovnakom mieste. Vymazanie údajov stránky alebo súkromné prehliadanie môže uložený postup odstrániť.</p>
-                    <p>Po dokončení môžeš vybrať inú kategóriu alebo stlačiť Hrať znova a začať nové náhodné poradie.</p>
+
+                    <p>Ikonou kamery v hlavičke hry spustíš záznam herného poľa. Červeným tlačidlom ho zastavíš. Video si môžeš pozrieť a stiahnuť. Nenahráva sa webkamera ani zvuk.</p>
+
+                    <p>Pri zmene úlohy alebo kategórie a pri odchode na hlavnú stránku či do návodu sa záznam zastaví. Podpora nahrávania závisí od prehliadača.</p>
+
+                    <p>Video si stiahni pred zatvorením alebo obnovením stránky. Uložený herný postup video neobsahuje.</p>
                 </li>
 
                 <li>
-                    <h3>Hranie bez internetu</h3>
-                    <p>Po prvom úspešnom načítaní sa hra uloží aj na hranie bez internetu. Ak to prehliadač podporuje, v jeho menu ju môžeš nainštalovať alebo pridať na plochu. Návod vytlačíš cez menu prehliadača alebo Ctrl + P.</p>
+                    <h3>Úlohy a uložený postup</h3>
+
+                    <p>Kategóriu vyber na hlavnej stránke alebo v menu nad herným poľom. Úlohy sú zoradené náhodne. Úloha X / 5 označuje pozíciu v tomto poradí. Ľahká, Stredná a Ťažká označujú náročnosť.</p>
+
+                    <p>Medzi úlohami môžeš prepínať tlačidlami s číslami, aj keď ich ešte nemáš vyriešené. Tlačidlom Preskočiť označíš úlohu za preskočenú a prejdeš na ďalšiu nevyriešenú úlohu, ak je dostupná. K preskočenej úlohe sa môžeš neskôr vrátiť.</p>
+
+                    <p>Farba tlačidiel rozlišuje nevyriešené, preskočené a vyriešené úlohy. Ukazovatele pokroku zobrazujú počet vyriešených úloh v aktuálnej kategórii a v celej hre. Preskočenie ani zobrazenie riešenia pokrok nezvyšuje.</p>
+
+                    <p>Hra si v prehliadači pamätá poradie úloh, vybranú kategóriu a úlohu aj rozloženie zápaliek každej úlohy. Po obnovení stránky zostáva postup zachovaný; ak sa zobrazí hlavná stránka, pokračuj cez Hrať. Vymazanie údajov stránky alebo súkromné prehliadanie môže uložený postup odstrániť.</p>
+
+                    <p>Po vyriešení celej kategórie môžeš vybrať inú alebo stlačiť Hrať znova. Tým sa vymaže postup danej kategórie a vytvorí sa nové náhodné poradie. Ostatné kategórie zostanú zachované.</p>
+                </li>
+
+                <li>
+                    <h3>Hranie bez internetu a tlač</h3>
+
+                    <p>Po úspešnom načítaní a uložení súborov aplikácie do prehliadača môžeš hrať aj bez internetu. Pri prvom otvorení potrebuješ pripojenie. Ak to prehliadač podporuje, v jeho menu môžeš hru nainštalovať alebo pridať na plochu.</p>
+
+                    <p>Popis hry a návod vytlačíš cez menu prehliadača alebo Ctrl + P. Herné pole, hlavná stránka a navigácia sa netlačia.</p>
                 </li>
             </ol>
 
@@ -305,6 +326,5 @@
     <script src="js/recording.js"></script>
     <script src="js/sensors.js"></script>
     <script src="js/pwa.js"></script>
-    
 </body>
 </html>
