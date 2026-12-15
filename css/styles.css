@@ -72,17 +72,6 @@ canvas:focus-visible {
     outline-offset: 5px;
 }
 
-.skip-link {
-    position: absolute;
-    left: 1rem;
-    top: -5rem;
-    padding: 0.6rem 1rem;
-    background: white;
-    z-index: 10;
-}
-
-.skip-link:focus { top: 1rem; }
-
 .site-header {
     min-height: 100px;
     border-bottom: 1px solid var(--line);

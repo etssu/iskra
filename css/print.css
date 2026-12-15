@@ -1,7 +1,7 @@
 /* Print styles only. */
 @page { size: A4; margin: 16mm; }
 body { color: #000; font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.4; }
-.site-header, .site-footer, .skip-link, #home, #game, #storage-notice, dialog, .back-to-game { display: none !important; }
+.site-header, .site-footer, #home, #game, #storage-notice, dialog, .back-to-game { display: none !important; }
 /* Print instructions even when the game view is open. */
 #instructions, #instructions[hidden] { display: block !important; max-width: none; margin: 0; padding: 0; }
 .help-page h1 { font-size: 21pt; margin-bottom: 10pt; }
