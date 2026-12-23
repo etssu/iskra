@@ -10,7 +10,7 @@ Zápalky sa kreslia na Canvas a ovládajú myšou, dotykom alebo klávesnicou. H
 
 Úlohy majú náhodné poradie. Hráč môže prepínať aj medzi nevyriešenými úlohami alebo úlohu preskočiť. Poradie, vybraná úloha, stav a rozloženie každej úlohy sa ukladajú do `localStorage`. Ukazovatele zobrazujú pokrok kategórie aj celej hry. Tlačidlo Hrať znova po dokončení kategórie vymaže jej uložený postup a vytvorí nové náhodné poradie úloh.
 
-Ikona kamery zaznamenáva herné pole cez `MediaRecorder`; video možno prehrať a stiahnuť. Webkamera ani mikrofón sa nepoužívajú. Po zapnutí senzorov náklon telefónu zobrazí riešenie a zatrasenie obnoví nevyriešenú úlohu. Service worker ukladá súbory na hranie offline. Návod obsahuje popis a ovládanie; pri tlači sa zobrazí iba tento obsah.
+Ikona kamery zaznamenáva herné pole cez `MediaRecorder`; video možno prehrať a stiahnuť. Webkamera ani mikrofón sa nepoužívajú. Po zapnutí senzorov náklon telefónu doľava zobrazí riešenie aktuálnej úlohy. Dve krátke zatrasenia po sebe vrátia zápalky v aktuálnej nevyriešenej úlohe do pôvodnej polohy. Service worker ukladá súbory na hranie offline. Návod obsahuje popis a ovládanie.
 
 ## Súbory a spustenie
 
@@ -25,8 +25,8 @@ Otvorte projekt cez webový server, napríklad Live Server vo VS Code. Priame ot
 
 ## Rozdelenie zodpovednosti
 
-- Savelii Biriukov – hlavolamy a dáta, herné pole, video, PWA a dokumentácia.
-- Romina Bediak – HTML a CSS, riadenie hry, uložený postup, senzory, navigácia medzi úlohami a validácie.
+- Savelii Biriukov – hlavolamy a dáta, herné pole, video, PWA, senzory.
+- Romina Bediak – HTML a CSS, riadenie hry, uložený postup, navigácia medzi úlohami a dokumentácia.
 - Spoločne – integrácia a záverečné overenie na počítači a telefóne.
 
 ## AI a zdroje

@@ -1,6 +1,6 @@
 // Use a versioned cache name unique to this project URL
 const cachePrefix = "iskra-" + self.registration.scope;
-const cacheName = cachePrefix + "v34";
+const cacheName = cachePrefix + "v35";
 const files = [
     "./", "index.html", "manifest.webmanifest",
     "css/styles.css", "css/print.css",
@@ -12,7 +12,7 @@ const files = [
 // Cache the files needed for offline use
 async function cacheFiles() {
     const cache = await caches.open(cacheName);
-    await cache.addAll(files);
+    await cache.addAll(files.map(file => new Request(file, { cache: "reload" })));
     // Activate the new worker without waiting for old tabs
     await self.skipWaiting();
 }

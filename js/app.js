@@ -45,6 +45,7 @@ function renderCategories() {
 function renderTaskNavigation() {
     const container = document.querySelector("#task-navigation");
     const saved = currentProgress();
+    const complete = isCategoryComplete(saved);
 
     container.replaceChildren();
 
@@ -56,6 +57,7 @@ function renderTaskNavigation() {
         button.type = "button";
         button.className = `task-nav-button status-${state.status}`;
         button.textContent = index + 1;
+        button.disabled = state.status === "solved" && !complete;
 
         const statusNames = {
             solved: "Vyriešená",
@@ -83,6 +85,8 @@ function selectTask(index) {
     const saved = currentProgress();
 
     if (index < 0 || index >= saved.order.length) return;
+    const targetTask = saved.tasks[saved.order[index]];
+    if (targetTask.status === "solved" && !isCategoryComplete(saved)) return;
     if (index === saved.index) return;
     if (gameDialog.open) return;
 
@@ -114,7 +118,12 @@ function selectCategory(id) {
 // Load the selected task.
 function loadCurrentTask() {
     const saved = currentProgress();
-    const index = Math.min(saved.index, saved.order.length - 1);
+    let index = Math.min(saved.index, saved.order.length - 1);
+
+    // Resume an unfinished task if the player left just after solving one.
+    if (saved.tasks[saved.order[index]]?.status === "solved" && !isCategoryComplete(saved)) {
+        index = saved.order.findIndex(id => saved.tasks[id].status !== "solved");
+    }
 
     saved.index = index;
 
